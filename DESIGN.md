@@ -55,7 +55,9 @@ spacing:
 ## Ambiente
 Portafolio claro y sobrio: fondo blanco, grises fríos de Tailwind (slate) y un solo acento verde. Se lee como
 un CV largo, con poca densidad en el inicio y más densa en `flow.html` (diagrama, contadores, tablas). No hay
-modo oscuro: el navy de la marca no se usa en las páginas, solo en los banners de `docs/`.
+modo oscuro: el navy de la marca no se usa en las páginas, solo en los banners de `docs/` y en `og-image.png`
+(la vista previa al compartir el sitio, con look navy, cian y lobo). El sitio usa dos looks: claro en las
+páginas y navy en la vista previa.
 
 ## Colores y roles
 | Nombre | Hex | Rol | Dónde se define | Usos (CSS) |
@@ -71,8 +73,14 @@ modo oscuro: el navy de la marca no se usa en las páginas, solo en los banners 
 | verde claro | `#22C55E` | degradado | flow.css:167 | barras del gráfico de flow |
 | ok | `#16A34A` | estado ok | main.css:33, 95; flow.css:48, 54, 102, 147 | punto "disponible", leyenda, barra auto |
 | aviso | `#D97706` | estado manual | flow.css:47, 55, 68, 103, 146 | trabajo a mano en flow |
+| aviso (texto oscuro) | `#B45309` / `#92400E` | texto ámbar | flow.css:87 (etiquetas manuales); flow.css:132 (filas `.hi`) | texto sobre fondos ámbar claros |
 | error | `#B91C1C` / `#EF4444` | estado error | flow.css:85, 130, 56; flow.js:151 | rechazos, filas malas |
+| error (texto oscuro) | `#991B1B` | texto de error | playground.css:24 | caja de error del playground |
 | navy | `#123A5A` | color de datos | flow.js:15 | interpolación de color en el diagrama |
+
+Tonos de apoyo de Tailwind para estados y rieles, sin rol de acento: `#FCA5A5`, `#F3C98B`, `#F6DCAE`,
+`#FECACA`, `#FFFBEB`, `#D3DEED`, `#E8EDF5` y `#F1F5F9` (flow.css:37, 61, 65-67, 86, 101, 132) y `#E2E8F0`
+(case-study.css:16).
 
 ## Tipografía
 Inter cargada desde Google Fonts en todas las páginas (index.html:60, flow.html:19, playground.html:21,
@@ -118,22 +126,22 @@ Quiebres: 760 px (menú hamburguesa, stats a 2 columnas, main.css:133), 860 y 98
 
 ## No observado
 Escala de espaciado como token, sombras como token, modo oscuro, `theme-color`, estado vacío, foco propio en
-index.html, uso del navy `#0B2233` y del cian `#22D3EE` en las páginas.
+index.html, uso del navy `#0B2233` y del cian `#22D3EE` en las páginas (sí aparecen en `og-image.png`).
 
 ## Alineación con la marca
 Referencia: `brand/README.md:7-22`.
 
 | Token de marca | Valor de marca | Observado en el sitio | Veredicto |
 |---|---|---|---|
-| Fondo navy | `#0B2233` → `#123A5A` | Fondo `#FFFFFF`; navy solo en `docs/banner*.svg` y como color de datos en flow.js:15 | Aparte a propósito: la marca permite "verde sobre claro" para contenido de analista (brand/README.md:18) |
+| Fondo navy | `#0B2233` → `#123A5A` | Fondo `#FFFFFF`; navy solo en `docs/banner*.svg`, en `og-image.png` (fondo navy) y como color de datos en flow.js:15 | Aparte a propósito: la marca permite "verde sobre claro" para contenido de analista (brand/README.md:18) |
 | Verde firma | `#15803D` | `--accent:#15803D` (main.css:3), 404.css:7, flow.css:79, 84, 177, 183 | Cuadra |
 | Verde claro | `#22C55E` | Solo en el degradado de barras (flow.css:167) | Cuadra |
-| Cian | `#22D3EE` | No observado en CSS de las páginas | Falta; aceptable con el look claro |
+| Cian | `#22D3EE` | No observado en CSS de las páginas; sí en `og-image.png` (pastilla con borde cian, subrayado verde a cian) | Falta en las páginas; aceptable con el look claro |
 | Texto sobre claro | `#0E1B24` | `#0F172A` (main.css:2) | Casi igual, no idéntico |
 | Texto secundario | `#9FB6C8` (sobre oscuro) | `#64748B` (main.css:2) | No aplica: es el gris para fondo claro |
 | Tipografía | Inter | Inter cargada en las 5 páginas | Cuadra |
 | Mono | JetBrains Mono o Consolas | Consolas/Menlo | Cuadra |
-| Lobo | hoodie verde, sin recolorear | Inicio (héroe, pie, scroll) y 404 | Cuadra; ausente en flow y playground |
+| Lobo | hoodie verde, sin recolorear | Inicio (héroe, pie, scroll), 404 y `og-image.png` (lobo 3D con hoodie verde) | Cuadra; ausente en flow y playground |
 
 ## Inconsistencias
 1. **Hover azul en el botón primario.** main.css:42 `.btn.primary:hover{background:#1843b8}` es un azul que
@@ -156,4 +164,6 @@ Referencia: `brand/README.md:7-22`.
    de flow.css:14 a main.css.
 9. **Contraste (sospecha).** Filas tachadas `#94A3B8` sobre blanco (flow.css:133) quedan cerca de 2,6:1.
    Es texto descartado a propósito; revisar si debe leerse.
-10. **Peso 500 sin cargar en el 404.** 404.html:11 pide 400;600;700. Hoy no se usa 500 ahí; anotar si cambia.
+10. **Tres rojos para el mismo rol de error.** `#B91C1C` (flow.css:85, 130), `#EF4444` (flow.css:56;
+   flow.js:151) y `#991B1B` (playground.css:24). Corrección: elegir uno para texto y otro para relleno.
+11. **Peso 500 sin cargar en el 404.** 404.html:11 pide 400;600;700. Hoy no se usa 500 ahí; anotar si cambia.
