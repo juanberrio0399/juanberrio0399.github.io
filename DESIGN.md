@@ -1,7 +1,7 @@
 ---
 name: juanberrio0399.github.io
-fuente: assets/css/*.css, *.html de la raíz, assets/js/flow.js   # brand/mascot/viewer.html va aparte
-fecha: 2026-11-29
+fuente: assets/css/*.css, *.html de la raíz, assets/js/flow.js, assets/js/playground.js   # brand/mascot/viewer.html va aparte
+fecha: 2026-12-12
 colors:
   fondo: "#FFFFFF"            # main.css:2 --bg
   superficie: "#F8FAFC"       # main.css:2 --bg2
