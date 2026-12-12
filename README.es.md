@@ -123,6 +123,8 @@ No hay comando local para la compuerta de calidad. `npx @lhci/cli autorun` sí c
 | `assets/data/playground/*.arrow` | El snapshot versionado que consulta el playground |
 | `scripts/playground/` | `build_data.py` (reconstruye los Arrow) y `vendor_duckdb.sh` (reconstruye la API e imprime los hashes) |
 | `docs/` | Diagramas de los proyectos, decisiones y operación, documento de producto (historias, flujos, datos), banners |
+| `DESIGN.md` | Sistema de diseño del sitio: tokens, componentes, estados, alineación con la marca e inconsistencias conocidas |
+| `brand/` | Guía de marca: colores, tipografía y la mascota, con su visor 3D |
 | `.github/workflows/` | `lighthouse.yml` (compuerta de calidad en cada PR) y `scorecard.yml` (puntaje de cadena de suministro) |
 | `.github/dependabot.yml` | Actualización semanal agrupada de los SHA de las actions |
 | `.lighthouserc.json` | Qué páginas audita Lighthouse (inicio, playground, caso de estudio, flujo) y los umbrales |

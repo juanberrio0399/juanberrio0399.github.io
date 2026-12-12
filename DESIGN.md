@@ -81,14 +81,17 @@ ninguna usa el fondo navy de la marca. El look navy y cian vive en los banners d
 
 Tonos de apoyo de Tailwind para estados y rieles, sin rol de acento: `#FCA5A5`, `#F3C98B`, `#F6DCAE`,
 `#FECACA`, `#FFFBEB`, `#D3DEED`, `#E8EDF5` y `#F1F5F9` (flow.css:37, 61, 65-67, 86, 101, 132) y `#E2E8F0`
-(case-study.css:16). También sueltos en flow.css: `#F7FDF9` y `#D7F0DF` (columna de salida, línea 123),
+(case-study.css:16). Sombras sueltas, sin token: la tinta `#0F172A` en `rgba(15,23,42,…)` con opacidad de .10
+a .5 (lobo, main.css:145 y 404.css:10; sombra del lobo que corre, main.css:159; tarjeta en hover, main.css:62;
+flow.css:37, 43, 73, 81, 115) y un halo del acento `rgba(21,128,61,.16)` en los nodos de flow (flow.css:81).
+También sueltos en flow.css: `#F7FDF9` y `#D7F0DF` (columna de salida, línea 123),
 `#166534` (texto verde oscuro de filas y líneas nuevas, líneas 131 y 137) y `#94A3B8` (fila tachada, línea 133).
 
 Hoja de impresión en escala de grises: `#000`, `#111`, `#ccc` y `#ddd` (main.css:111-130), solo para el CV en PDF.
 
 ## Tipografía
 Inter cargada desde Google Fonts en todas las páginas (index.html:60, flow.html:19, playground.html:21,
-la página del caso de estudio en su línea 18, 404.html:11), pesos 400/500/600/700 (el 404 solo 400/600/700). Pesos en uso:
+case-study-dataforge.html:18, 404.html:11), pesos 400/500/600/700 (el 404 solo 400/600/700). Pesos en uso:
 500 (nav), 600 (botones, etiquetas), 700 (títulos). Código y datos en Consolas/Menlo (flow.css:5,
 playground.css:3); el caso de estudio usa `ui-monospace` primero (case-study.css:17). Títulos con
 `letter-spacing:-.02em`; etiquetas en mayúsculas con `.08–.1em`.
