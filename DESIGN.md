@@ -1,6 +1,6 @@
 ---
 name: juanberrio0399.github.io
-fuente: assets/css/*.css, *.html, assets/js/flow.js
+fuente: assets/css/*.css, *.html de la raíz, assets/js/flow.js   # brand/mascot/viewer.html va aparte
 fecha: 2026-11-29
 colors:
   fondo: "#FFFFFF"            # main.css:2 --bg
@@ -54,10 +54,10 @@ spacing:
 
 ## Ambiente
 Portafolio claro y sobrio: fondo blanco, grises fríos de Tailwind (slate) y un solo acento verde. Se lee como
-un CV largo, con poca densidad en el inicio y más densa en `flow.html` (diagrama, contadores, tablas). No hay
-modo oscuro: el navy de la marca no se usa en las páginas, solo en los banners de `docs/` y en `og-image.png`
-(la vista previa al compartir el sitio, con look navy, cian y lobo). El sitio usa dos looks: claro en las
-páginas y navy en la vista previa.
+un CV largo, con poca densidad en el inicio y más densa en `flow.html` (diagrama, contadores, tablas). Aquí
+las «páginas» son las 5 de la raíz: inicio, flow, playground, caso de estudio y 404. No hay modo oscuro y
+ninguna usa el fondo navy de la marca. El look navy y cian vive en los banners de `docs/`, en `og-image.png`
+(la vista previa al compartir el sitio, con el lobo) y en el visor 3D `brand/mascot/viewer.html`.
 
 ## Colores y roles
 | Nombre | Hex | Rol | Dónde se define | Usos (CSS) |
@@ -130,22 +130,30 @@ Quiebres: 760 px (menú hamburguesa, stats a 2 columnas, main.css:133), 860 y 98
 
 ## No observado
 Escala de espaciado como token, sombras como token, modo oscuro, `theme-color`, estado vacío, foco propio en
-index.html, uso del navy `#0B2233` y del cian `#22D3EE` en las páginas (sí aparecen en `og-image.png`).
+index.html, uso del navy `#0B2233` y del cian `#22D3EE` en las 5 páginas (el navy sí está en `og-image.png`;
+el cian, en `og-image.png` y en `brand/mascot/viewer.html`).
 
 ## Alineación con la marca
 Referencia: `brand/README.md:7-22`.
 
 | Token de marca | Valor de marca | Observado en el sitio | Veredicto |
 |---|---|---|---|
-| Fondo navy | `#0B2233` → `#123A5A` | Fondo `#FFFFFF`; navy solo en `docs/banner*.svg`, en `og-image.png` (fondo navy) y como color de datos en flow.js:15 | Aparte a propósito: la marca permite "verde sobre claro" para contenido de analista (brand/README.md:18) |
+| Fondo navy | `#0B2233` → `#123A5A` | Páginas con fondo `#FFFFFF`; navy en `docs/banner*.svg`, en `og-image.png`, en `brand/mascot/viewer.html` (botones y barra `#123A5A`) y como color de datos en flow.js:15 | Aparte a propósito: la marca permite "verde sobre claro" para contenido de analista (brand/README.md:18) |
 | Verde firma | `#15803D` | `--accent:#15803D` (main.css:3), 404.css:7, flow.css:79, 84, 177, 183 | Cuadra |
 | Verde claro | `#22C55E` | En el degradado de barras (flow.css:167) y, en `og-image.png`, como verde del titular sobre navy (≈`#22C55E`) | Cuadra: sobre fondo oscuro la marca pide el verde claro; `#15803D` es el verde para fondo claro, no el único válido |
-| Cian | `#22D3EE` | No observado en CSS de las páginas; sí en `og-image.png` (pastilla con borde cian, subrayado verde a cian) | Falta en las páginas; aceptable con el look claro |
+| Cian | `#22D3EE` | No observado en las 5 páginas; sí en `og-image.png` (pastilla con borde cian, subrayado verde a cian) y en `brand/mascot/viewer.html` (líneas 13, 14 y 18) | Falta en las 5 páginas; aceptable con el look claro |
 | Texto sobre claro | `#0E1B24` | `#0F172A` (main.css:2) | Casi igual, no idéntico |
 | Texto secundario | `#9FB6C8` (sobre oscuro) | `#64748B` (main.css:2) | No aplica: es el gris para fondo claro |
 | Tipografía | Inter | Inter cargada en las 5 páginas | Cuadra |
 | Mono | JetBrains Mono o Consolas | Consolas/Menlo | Cuadra |
 | Lobo | hoodie verde, sin recolorear | Inicio (héroe, pie, scroll), 404 y `og-image.png` (lobo 3D con hoodie verde) | Cuadra; ausente en flow y playground |
+
+**Fuera del sistema claro: `brand/mascot/viewer.html`.** Es el visor 3D del lobo, una herramienta de marca con
+look navy y cian que se publica con el repo y no está enlazada desde las 5 páginas. Usa fondo `#06131E`
+(línea 8), textos `#9FB6C8` y `#F5FAFF` (líneas 10-11), botones `#123A5A` con borde `#22D3EE` (líneas 13-14),
+barra de carga de `#22C55E` a `#22D3EE` (líneas 17-18) y halo del piso `#1D6A8C`, `#124A63`, `#0B2A3D`
+(línea 65). La escena 3D suma luces y partículas propias (líneas 57-60, 72 y 78). Pide Inter pero no la carga
+(línea 8). Sus colores no sirven de referencia para las páginas.
 
 ## Inconsistencias
 1. **Hover azul en el botón primario.** main.css:42 `.btn.primary:hover{background:#1843b8}` es un azul que
