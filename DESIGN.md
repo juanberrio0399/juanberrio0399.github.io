@@ -76,11 +76,15 @@ páginas y navy en la vista previa.
 | aviso (texto oscuro) | `#B45309` / `#92400E` | texto ámbar | flow.css:87 (etiquetas manuales); flow.css:132 (filas `.hi`) | texto sobre fondos ámbar claros |
 | error | `#B91C1C` / `#EF4444` | estado error | flow.css:85, 130, 56; flow.js:151 | rechazos, filas malas |
 | error (texto oscuro) | `#991B1B` | texto de error | playground.css:24 | caja de error del playground |
+| borde-hover | `#D4DBE6` | borde al pasar el cursor | main.css:62, 74 | tarjeta de proyecto y tabs del inicio |
 | navy | `#123A5A` | color de datos | flow.js:15 | interpolación de color en el diagrama |
 
 Tonos de apoyo de Tailwind para estados y rieles, sin rol de acento: `#FCA5A5`, `#F3C98B`, `#F6DCAE`,
 `#FECACA`, `#FFFBEB`, `#D3DEED`, `#E8EDF5` y `#F1F5F9` (flow.css:37, 61, 65-67, 86, 101, 132) y `#E2E8F0`
-(case-study.css:16).
+(case-study.css:16). También sueltos en flow.css: `#F7FDF9` y `#D7F0DF` (columna de salida, línea 123),
+`#166534` (texto verde oscuro de filas y líneas nuevas, líneas 131 y 137) y `#94A3B8` (fila tachada, línea 133).
+
+Hoja de impresión en escala de grises: `#000`, `#111`, `#ccc` y `#ddd` (main.css:111-130), solo para el CV en PDF.
 
 ## Tipografía
 Inter cargada desde Google Fonts en todas las páginas (index.html:60, flow.html:19, playground.html:21,
@@ -135,7 +139,7 @@ Referencia: `brand/README.md:7-22`.
 |---|---|---|---|
 | Fondo navy | `#0B2233` → `#123A5A` | Fondo `#FFFFFF`; navy solo en `docs/banner*.svg`, en `og-image.png` (fondo navy) y como color de datos en flow.js:15 | Aparte a propósito: la marca permite "verde sobre claro" para contenido de analista (brand/README.md:18) |
 | Verde firma | `#15803D` | `--accent:#15803D` (main.css:3), 404.css:7, flow.css:79, 84, 177, 183 | Cuadra |
-| Verde claro | `#22C55E` | Solo en el degradado de barras (flow.css:167) | Cuadra |
+| Verde claro | `#22C55E` | En el degradado de barras (flow.css:167) y, en `og-image.png`, como verde del titular sobre navy (≈`#22C55E`) | Cuadra: sobre fondo oscuro la marca pide el verde claro; `#15803D` es el verde para fondo claro, no el único válido |
 | Cian | `#22D3EE` | No observado en CSS de las páginas; sí en `og-image.png` (pastilla con borde cian, subrayado verde a cian) | Falta en las páginas; aceptable con el look claro |
 | Texto sobre claro | `#0E1B24` | `#0F172A` (main.css:2) | Casi igual, no idéntico |
 | Texto secundario | `#9FB6C8` (sobre oscuro) | `#64748B` (main.css:2) | No aplica: es el gris para fondo claro |
