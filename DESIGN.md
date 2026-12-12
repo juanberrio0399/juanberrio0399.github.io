@@ -125,11 +125,11 @@ Quiebres: 760 px (menú hamburguesa, stats a 2 columnas, main.css:133), 860 y 98
   (playground.css:15).
 - **Error:** caja roja del playground (playground.css:24) y filas `.bad` en flow (flow.css:130).
 - **Carga:** solo el texto `.status` del playground (playground.css:23). Sin esqueleto ni spinner.
-- **Vacío:** no observado.
+- **Vacío:** solo en el playground, como texto en `.status`: consulta sin filas (playground.js:81, 95, 273) y editor sin consulta (playground.js:82, 96, 281). En las otras páginas, no observado.
 - **Movimiento reducido:** respetado en el lobo y en las animaciones de flow (main.css:150, flow.css:218, 404.css:12).
 
 ## No observado
-Escala de espaciado como token, sombras como token, modo oscuro, `theme-color`, estado vacío, foco propio en
+Escala de espaciado como token, sombras como token, modo oscuro, `theme-color`, foco propio en
 index.html, uso del navy `#0B2233` y del cian `#22D3EE` en las 5 páginas (el navy sí está en `og-image.png`;
 el cian, en `og-image.png` y en `brand/mascot/viewer.html`).
 
