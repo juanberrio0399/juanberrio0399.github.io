@@ -40,8 +40,8 @@ The portfolio of Juan Berrio, Data & Analytics Engineer. Its job is to answer a 
 | 2026-09-01 | MIT license, JSON-LD, Lighthouse workflow | #12–#15 |
 | 2026-09-15 | CSP with inline code moved out, Harden-Runner, DuckDB-WASM playground, real RAG stack | #28–#33 |
 | 2026-09-22/23 | Scorecard, Dependabot, security policy, README rewritten | #37, #40 |
-| 2026-11-09 | DataForge case study and technical overview moved here from the private `portfolio` repo (`case-study-dataforge.html`, EN/ES); no more links to a private repo; Docker project card | — |
 | 2026-09-29 | License year fixed (2024 → 2026) | #45 |
+| 2026-11-09 | DataForge case study and technical overview moved here from the private `portfolio` repo (`case-study-dataforge.html`, EN/ES); no more links to a private repo; Docker project card | — |
 | 2026-12-12 | `DESIGN.md`: the site's design system read from its code, compared with the brand kit | — |
 
 ## What's left
