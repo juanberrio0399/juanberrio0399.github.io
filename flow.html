@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- CSP for this page: same as the site policy. No inline scripts and no style attributes in the markup. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; connect-src https://*.clarity.ms https://c.bing.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'none'" />
 <title>How each project works, end to end — Juan Berrio</title>
 <meta name="description" content="Juan Berrio's projects as animated data flows: every stage of the process, what comes in, what goes out, how long each stage takes manually versus automated, and what stays under control. Example data." />
 <link rel="canonical" href="https://juanberrio0399.github.io/flow.html" />
@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/flow.css" />
+<link rel="stylesheet" href="assets/css/consent.css" />
 </head>
 <body>
 <nav>
@@ -184,8 +185,10 @@
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr">2026</span> Juan Berrio · Data &amp; Analytics Engineer · Bogotá, Colombia</div></footer>
+<footer><div class="wrap">© <span id="yr">2026</span> Juan Berrio · Data &amp; Analytics Engineer · Bogotá, Colombia</div><div class="wrap foot-links"><a href="privacy.html" data-en="Privacy" data-es="Privacidad">Privacy</a><a id="privacy-prefs" href="#" hidden>Privacy preferences</a></div></footer>
 
+<script src="assets/js/clarity-config.js"></script>
+<script src="assets/js/clarity-loader.js" defer></script>
 <script type="module" src="assets/js/flow.js"></script>
 </body>
 </html>

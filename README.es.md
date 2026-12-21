@@ -103,6 +103,12 @@ sh scripts/playground/vendor_duckdb.sh
 
 Reescribe `assets/vendor/duckdb-wasm/duckdb-api.js` e imprime las cuatro líneas SHA-384 que van en el mapa `SRI` de `assets/js/playground.js`. `ENGINE_VERSION` y las versiones de `THIRD_PARTY_NOTICES.txt` tienen que cambiar en el mismo commit.
 
+La medición (Microsoft Clarity) está apagada mientras `window.CLARITY_ID` esté vacío en `assets/js/clarity-config.js`: sin aviso, sin script y sin peticiones. Para encenderla, pega ahí el ID del proyecto y pon el enmascarado en Strict en Clarity. Para apagarla, déjalo vacío otra vez. Sus pruebas:
+
+```sh
+node --test "tests/*.test.mjs"
+```
+
 No hay comando local para la compuerta de calidad. `npx @lhci/cli autorun` sí corre las auditorías en Windows, pero chrome-launcher no logra borrar su carpeta temporal (`EPERM`) y termina con error de todos modos; los números que cuentan son los del job de Lighthouse en el PR, cuyo log enlaza el reporte HTML completo.
 
 ## Estructura
@@ -113,11 +119,13 @@ No hay comando local para la compuerta de calidad. `npx @lhci/cli autorun` sí c
 | `case-study-dataforge.html` | Caso de estudio y detalle técnico de DataForge, ES/EN, con `assets/css/case-study.css` y `assets/js/case-study.js` |
 | `playground.html` | El playground de SQL: consultas de ejemplo, editor, esquemas de tablas y su propia CSP |
 | `flow.html` | Los flujos animados de cinco proyectos (etapas, tiempo manual contra automatizado, control) con el detalle de cada etapa |
+| `privacy.html` | Qué mide el sitio y cómo cambiar esa elección, EN/ES |
 | `404.html` | Lo sirve Pages para cualquier ruta desconocida; por eso usa rutas absolutas desde la raíz |
 | `assets/js/main.js` | Selector de idioma, pestañas, animación al hacer scroll, impresión. Sin handlers inline, así la CSP no necesita `'unsafe-inline'` |
 | `assets/js/flow.js`, `assets/js/flow-data.js` | El diagrama 2D y su animación; y el contenido de cada flujo (etapas, textos EN/ES, datos de ejemplo) |
 | `assets/js/playground.js` | Arranque del motor, hashes SRI, consultas de ejemplo, mensajes ES/EN, tabla de resultados |
-| `assets/css/` | `main.css` (sitio + impresión), `case-study.css`, `playground.css`, `flow.css`, `404.css` |
+| `assets/js/clarity-config.js`, `assets/js/clarity-loader.js` | Microsoft Clarity: el ID del proyecto y el aviso que lo carga solo si el visitante acepta |
+| `assets/css/` | `main.css` (sitio + impresión), `consent.css` (aviso y enlaces del pie), `case-study.css`, `playground.css`, `flow.css`, `404.css` |
 | `assets/cv/` | Las hojas de vida descargables, ES y EN (PDF) |
 | `assets/vendor/duckdb-wasm/` | API en JS de DuckDB-WASM (~215 KB, la genera el script de vendor) y sus avisos de terceros |
 | `assets/data/playground/*.arrow` | El snapshot versionado que consulta el playground |
@@ -127,7 +135,8 @@ No hay comando local para la compuerta de calidad. `npx @lhci/cli autorun` sí c
 | `brand/` | Guía de marca: colores, tipografía y la mascota, con su visor 3D |
 | `.github/workflows/` | `lighthouse.yml` (compuerta de calidad en cada PR) y `scorecard.yml` (puntaje de cadena de suministro) |
 | `.github/dependabot.yml` | Actualización semanal agrupada de los SHA de las actions |
-| `.lighthouserc.json` | Qué páginas audita Lighthouse (inicio, playground, caso de estudio, flujo) y los umbrales |
+| `.lighthouserc.json` | Qué páginas audita Lighthouse (inicio, playground, caso de estudio, flujo, privacidad) y los umbrales |
+| `tests/` | Cargador del aviso, dominios de la CSP y enlaces del pie (`node --test`, sin dependencias) |
 | `SECURITY.md` | Alcance y cómo reportar una vulnerabilidad |
 | `robots.txt`, `sitemap.xml`, `og-image.png`, `favicon.svg`, `.nojekyll` | Indexación, vista previa en redes y la desactivación de Jekyll |
 
@@ -135,7 +144,7 @@ Por qué no hay framework, por qué la CSP va en una etiqueta meta, qué corre s
 
 ## Estado
 
-En vivo en <https://juanberrio0399.github.io>. Funcionan las cuatro páginas, el playground de punta a punta, los dos workflows de CI, Dependabot y la política de seguridad. El snapshot del playground todavía se actualiza a mano (issue [#42](https://github.com/juanberrio0399/juanberrio0399.github.io/issues/42)). Dónde está y qué sigue: [PLAN.md](PLAN.md) (en inglés). Historias de usuario, flujos y datos: [docs/PRODUCTO.md](docs/PRODUCTO.md).
+En vivo en <https://juanberrio0399.github.io>. Funcionan las cinco páginas, el playground de punta a punta, los dos workflows de CI, Dependabot y la política de seguridad. El snapshot del playground todavía se actualiza a mano (issue [#42](https://github.com/juanberrio0399/juanberrio0399.github.io/issues/42)). Dónde está y qué sigue: [PLAN.md](PLAN.md) (en inglés). Historias de usuario, flujos y datos: [docs/PRODUCTO.md](docs/PRODUCTO.md).
 
 ## Mantenimiento
 

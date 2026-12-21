@@ -4,12 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- Same CSP as index.html. Stylesheet path is root-absolute: this page is served for any missing URL. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; connect-src https://*.clarity.ms https://c.bing.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'none'" />
 <title>404 — Page not found · Juan Berrio</title>
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/css/404.css" />
+<link rel="stylesheet" href="/assets/css/consent.css" />
 </head>
 <body>
   <div class="c">
@@ -19,5 +20,8 @@
     <p>The page you’re looking for doesn’t exist or was moved.</p>
     <a href="/">← Back to portfolio</a>
   </div>
+  <footer class="foot-links"><a href="/privacy.html">Privacy</a><a id="privacy-prefs" href="#" hidden>Privacy preferences</a></footer>
+  <script src="/assets/js/clarity-config.js"></script>
+  <script src="/assets/js/clarity-loader.js" defer></script>
 </body>
 </html>
