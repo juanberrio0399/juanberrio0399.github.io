@@ -123,6 +123,8 @@ There's no local command for the quality gate. `npx @lhci/cli autorun` does run 
 | `assets/data/playground/*.arrow` | The committed snapshot the playground queries |
 | `scripts/playground/` | `build_data.py` (rebuilds the Arrow files) and `vendor_duckdb.sh` (rebuilds the JS API and prints the hashes) |
 | `docs/` | Project architecture diagrams, decisions and operation notes, product doc (user stories, flows, data), banners |
+| `DESIGN.md` | Design system of the site: tokens, components, states, brand alignment and known inconsistencies (in Spanish) |
+| `brand/` | Brand kit: colours, type and the mascot, with its 3D viewer |
 | `.github/workflows/` | `lighthouse.yml` (quality gate on every PR) and `scorecard.yml` (supply-chain score) |
 | `.github/dependabot.yml` | Weekly grouped bump of the pinned action SHAs |
 | `.lighthouserc.json` | Which pages Lighthouse audits (index, playground, case study, flow) and the thresholds |
