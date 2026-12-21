@@ -6,7 +6,7 @@
 <!-- CSP for this page only. On top of the site policy it allows what DuckDB-WASM needs, and nothing else:
      'wasm-unsafe-eval' to compile WebAssembly, blob: workers, and fetching the engine files from jsDelivr
      (each one is checked against a pinned SHA-384 hash in assets/js/playground.js). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' https://cdn.jsdelivr.net blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' https://*.clarity.ms https://c.bing.com https://cdn.jsdelivr.net blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'none'" />
 <title>SQL Playground — Juan Berrio</title>
 <meta name="description" content="Run SQL in your browser with DuckDB-WASM over a real snapshot of Juan Berrio's public GitHub activity. Local-first: no server, no backend." />
 <link rel="canonical" href="https://juanberrio0399.github.io/playground.html" />
@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/playground.css" />
+<link rel="stylesheet" href="assets/css/consent.css" />
 </head>
 <body>
 <nav>
@@ -127,8 +128,10 @@
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr">2026</span> Juan Berrio · Data &amp; Analytics Engineer · Bogotá, Colombia</div></footer>
+<footer><div class="wrap">© <span id="yr">2026</span> Juan Berrio · Data &amp; Analytics Engineer · Bogotá, Colombia</div><div class="wrap foot-links"><a href="privacy.html" data-en="Privacy" data-es="Privacidad">Privacy</a><a id="privacy-prefs" href="#" hidden>Privacy preferences</a></div></footer>
 
+<script src="assets/js/clarity-config.js"></script>
+<script src="assets/js/clarity-loader.js" defer></script>
 <script type="module" src="assets/js/playground.js"></script>
 </body>
 </html>

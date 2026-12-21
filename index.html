@@ -38,7 +38,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- CSP (GitHub Pages cannot send headers). Adding a new external script/style/font/image host? Allow it here and add SRI if it is version-pinned. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; connect-src https://*.clarity.ms https://c.bing.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'none'" />
 <title>Juan Berrio — Data &amp; Analytics Engineer</title>
 <meta name="description" content="Juan Berrio — Data &amp; Analytics Engineer in Bogota, 3+ years in data. Production ETL pipelines (Python, SQL, DuckDB) over 36M+ records, BI dashboards and process automation (RPA). Download CV in English or Spanish." />
 <link rel="canonical" href="https://juanberrio0399.github.io/" />
@@ -59,6 +59,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/main.css" />
+<link rel="stylesheet" href="assets/css/consent.css" />
 </head>
 <body>
 <div id="prog"></div>
@@ -341,7 +342,7 @@
     <h2 class="rv" data-en="Let's talk" data-es="Hablemos">Let's talk</h2>
     <p class="rv contact-note" data-en="Open to remote Data &amp; Analytics roles and consulting projects." data-es="Abierto a roles remotos de Data &amp; Analytics y proyectos de consultoría.">Open to remote Data &amp; Analytics roles and consulting projects.</p>
     <div class="cta rv">
-      <a class="btn primary" href="mailto:juandyb99@gmail.com">juandyb99@gmail.com</a>
+      <a class="btn primary" href="mailto:juandyb99@gmail.com" data-clarity-mask="True">juandyb99@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/juanberrioo" target="_blank">LinkedIn</a>
       <a class="btn" href="https://github.com/juanberrio0399" target="_blank">GitHub</a>
     </div>
@@ -350,9 +351,12 @@
 
 <footer>
   <div class="wrap"><img class="sig" src="assets/img/wolf-avatar.webp" width="96" height="96" alt="" aria-hidden="true" loading="lazy" decoding="async" />© <span id="yr"></span> Juan Berrio · Data &amp; Analytics Engineer · Bogotá, Colombia</div>
+  <div class="wrap foot-links"><a href="privacy.html" data-en="Privacy" data-es="Privacidad">Privacy</a><a id="privacy-prefs" href="#" hidden data-en="Privacy preferences" data-es="Preferencias de privacidad">Privacy preferences</a></div>
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/clarity-config.js"></script>
+<script src="assets/js/clarity-loader.js" defer></script>
 <script src="assets/js/mascot.js" defer></script>
 </body>
 </html>

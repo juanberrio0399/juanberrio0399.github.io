@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; connect-src https://*.clarity.ms https://c.bing.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'none'" />
 <title>Case study: DataForge — Juan Berrio</title>
 <meta name="description" content="How a serverless data platform reconciles customs taxes package by package: 36M+ records, Python + DuckDB + Parquet, Cloudflare R2 and DuckDB-WASM. Anonymized case study by Juan Berrio." />
 <link rel="canonical" href="https://juanberrio0399.github.io/case-study-dataforge.html" />
@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/case-study.css" />
+<link rel="stylesheet" href="assets/css/consent.css" />
 </head>
 <body>
 <nav>
@@ -258,7 +259,9 @@ package-level (1:1) tax reconciliation chain — see the
   </section>
   <p class="cs-back"><a href="./#projects" data-en="← Back to projects" data-es="← Volver a proyectos">← Back to projects</a></p>
 </main>
-<footer><p>© <span id="yr">2026</span> Juan Berrio</p></footer>
+<footer><p>© <span id="yr">2026</span> Juan Berrio</p><p class="foot-links"><a href="privacy.html" data-en="Privacy" data-es="Privacidad">Privacy</a><a id="privacy-prefs" href="#" hidden>Privacy preferences</a></p></footer>
+<script src="assets/js/clarity-config.js"></script>
+<script src="assets/js/clarity-loader.js" defer></script>
 <script src="assets/js/case-study.js"></script>
 </body>
 </html>

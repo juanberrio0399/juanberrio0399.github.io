@@ -103,6 +103,12 @@ sh scripts/playground/vendor_duckdb.sh
 
 It rewrites `assets/vendor/duckdb-wasm/duckdb-api.js` and prints the four SHA-384 lines to paste into the `SRI` map in `assets/js/playground.js`. `ENGINE_VERSION` there and the versions in `THIRD_PARTY_NOTICES.txt` have to change in the same commit.
 
+Analytics (Microsoft Clarity) is off while `window.CLARITY_ID` is empty in `assets/js/clarity-config.js`: no notice, no script, no requests. To turn it on, paste the project ID there and set masking to Strict in Clarity. To turn it off, empty it again. Its tests:
+
+```sh
+node --test "tests/*.test.mjs"
+```
+
 There's no local command for the quality gate. `npx @lhci/cli autorun` does run the audits on Windows, but chrome-launcher then fails to delete its temp folder (`EPERM`) and exits non-zero anyway, so the numbers that count are the ones from the Lighthouse job on the pull request. Its log links the full HTML report.
 
 ## Structure
@@ -113,11 +119,13 @@ There's no local command for the quality gate. `npx @lhci/cli autorun` does run 
 | `case-study-dataforge.html` | DataForge case study and technical overview, EN/ES, with `assets/css/case-study.css` and `assets/js/case-study.js` |
 | `playground.html` | The SQL playground: presets, editor, table schemas and its own wider CSP |
 | `flow.html` | The animated flows of five projects (stages, manual versus automated time, control) with the detail of each stage |
+| `privacy.html` | What the site measures and how to change that choice, EN/ES |
 | `404.html` | Served by Pages for any unknown path; uses root-absolute asset paths for that reason |
 | `assets/js/main.js` | Language toggle, project tabs, scroll reveal, print. No inline handlers, so the CSP needs no `'unsafe-inline'` |
 | `assets/js/flow.js`, `assets/js/flow-data.js` | The 2D diagram and its animation; and the content of each flow (stages, texts EN/ES, example data) |
 | `assets/js/playground.js` | Engine boot, SRI pins, preset queries, EN/ES messages, result rendering |
-| `assets/css/` | `main.css` (site + print), `case-study.css`, `playground.css`, `flow.css`, `404.css` |
+| `assets/js/clarity-config.js`, `assets/js/clarity-loader.js` | Microsoft Clarity: the project ID, and the notice that loads it only after the visitor accepts |
+| `assets/css/` | `main.css` (site + print), `consent.css` (notice and footer links), `case-study.css`, `playground.css`, `flow.css`, `404.css` |
 | `assets/cv/` | The downloadable CVs, EN and ES (PDF) |
 | `assets/vendor/duckdb-wasm/` | Self-hosted DuckDB-WASM JS API (~215 KB, built by the vendor script) and its third-party notices |
 | `assets/data/playground/*.arrow` | The committed snapshot the playground queries |
@@ -127,7 +135,8 @@ There's no local command for the quality gate. `npx @lhci/cli autorun` does run 
 | `brand/` | Brand kit: colours, type and the mascot, with its 3D viewer |
 | `.github/workflows/` | `lighthouse.yml` (quality gate on every PR) and `scorecard.yml` (supply-chain score) |
 | `.github/dependabot.yml` | Weekly grouped bump of the pinned action SHAs |
-| `.lighthouserc.json` | Which pages Lighthouse audits (index, playground, case study, flow) and the thresholds |
+| `.lighthouserc.json` | Which pages Lighthouse audits (index, playground, case study, flow, privacy) and the thresholds |
+| `tests/` | Consent loader, CSP hosts and footer links (`node --test`, no dependencies) |
 | `SECURITY.md` | Scope and how to report a vulnerability |
 | `robots.txt`, `sitemap.xml`, `og-image.png`, `favicon.svg`, `.nojekyll` | Indexing, social preview and the Jekyll opt-out |
 
@@ -135,7 +144,7 @@ Why there's no framework, why the CSP is in a meta tag, what runs on its own and
 
 ## Status
 
-Live at <https://juanberrio0399.github.io>. All four pages, the playground end to end, both CI workflows, Dependabot and the security policy work. The playground snapshot is still refreshed by hand (issue [#42](https://github.com/juanberrio0399/juanberrio0399.github.io/issues/42)). Where it stands and what's next: [PLAN.md](PLAN.md). User stories, flows and data: [docs/PRODUCT.md](docs/PRODUCT.md).
+Live at <https://juanberrio0399.github.io>. All five pages, the playground end to end, both CI workflows, Dependabot and the security policy work. The playground snapshot is still refreshed by hand (issue [#42](https://github.com/juanberrio0399/juanberrio0399.github.io/issues/42)). Where it stands and what's next: [PLAN.md](PLAN.md). User stories, flows and data: [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ## Maintenance
 
